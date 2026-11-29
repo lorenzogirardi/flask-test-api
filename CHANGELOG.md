@@ -195,6 +195,7 @@ Entries are added automatically on every merge to the default branch.
 - Update dependency httpx to v0.29.0 ([#458](https://github.com/lorenzogirardi/flask-test-api/pull/458))
 - Update dependency uvicorn to v0.55.0 ([#463](https://github.com/lorenzogirardi/flask-test-api/pull/463))
 - Cover Basic Auth, failure counting and 429 lockout on /api/mcp ([#466](https://github.com/lorenzogirardi/flask-test-api/pull/466))
+- Update lgirardi/lg-python docker tag to v3.15.2-20261129 ([#468](https://github.com/lorenzogirardi/flask-test-api/pull/468))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
