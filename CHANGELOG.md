@@ -198,6 +198,7 @@ Entries are added automatically on every merge to the default branch.
 - Update lgirardi/lg-python docker tag to v3.15.2-20261129 ([#468](https://github.com/lorenzogirardi/flask-test-api/pull/468))
 - Update dependency coverage to v7.18.0 ([#469](https://github.com/lorenzogirardi/flask-test-api/pull/469))
 - Update bridgecrewio/checkov-action action to v12.3148.0 ([#471](https://github.com/lorenzogirardi/flask-test-api/pull/471))
+- Update dependency opentelemetry-instrumentation-fastapi to v0.66b3 ([#472](https://github.com/lorenzogirardi/flask-test-api/pull/472))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
