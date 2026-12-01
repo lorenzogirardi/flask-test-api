@@ -7,6 +7,18 @@ def test_the_limit_itself_is_allowed():
     assert within_limit(CANARY_LIMIT)
 
 
+def test_below_limit_accepts_a_value_strictly_below_the_limit():
+    from app.canary import below_limit
+
+    assert below_limit(CANARY_LIMIT - 1)
+
+
+def test_below_limit_rejects_the_limit_itself():
+    from app.canary import below_limit
+
+    assert not below_limit(CANARY_LIMIT)
+
+
 def test_a_value_below_the_limit_is_allowed():
     assert within_limit(CANARY_LIMIT - 1)
 
