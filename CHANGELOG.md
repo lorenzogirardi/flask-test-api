@@ -200,6 +200,7 @@ Entries are added automatically on every merge to the default branch.
 - Update bridgecrewio/checkov-action action to v12.3148.0 ([#471](https://github.com/lorenzogirardi/flask-test-api/pull/471))
 - Update dependency opentelemetry-instrumentation-fastapi to v0.66b3 ([#472](https://github.com/lorenzogirardi/flask-test-api/pull/472))
 - Update bridgecrewio/checkov-action action to v12.3150.0 ([#474](https://github.com/lorenzogirardi/flask-test-api/pull/474))
+- Update step-security/harden-runner action to v2.24.0 ([#476](https://github.com/lorenzogirardi/flask-test-api/pull/476))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
