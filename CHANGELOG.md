@@ -204,6 +204,7 @@ Entries are added automatically on every merge to the default branch.
 - Update dependency pydantic-settings to v2.16.4 ([#479](https://github.com/lorenzogirardi/flask-test-api/pull/479))
 - Update dependency fastapi to v0.165.1 ([#478](https://github.com/lorenzogirardi/flask-test-api/pull/478))
 - Update lgirardi/pytbak docker tag to v2.0.451 ([#481](https://github.com/lorenzogirardi/flask-test-api/pull/481))
+- Update dependency sqlalchemy to v2.1.10 ([#482](https://github.com/lorenzogirardi/flask-test-api/pull/482))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
