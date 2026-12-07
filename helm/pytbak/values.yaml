@@ -85,6 +85,12 @@ autoscaling:
   maxReplicas: 10
   targetCPUUtilizationPercentage: 70
 
+# Annotations added to the metadata of every object the chart renders (for example Argo CD sync options).
+commonAnnotations: {}
+
+# Extra Kubernetes objects deployed with the release, as a list of complete manifests. String values go through tpl.
+extraObjects: []
+
 # Extra pod labels and annotations (for example the labels a monitoring agent selects on).
 podLabels: {}
 podAnnotations: {}

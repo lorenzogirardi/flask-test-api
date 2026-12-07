@@ -87,3 +87,71 @@ podDisruptionBudget:
 # The cluster restricts egress with a CiliumNetworkPolicy (deny-external-egress); a second NetworkPolicy from the chart is not needed.
 networkPolicy:
   enabled: false
+
+# Argo CD must never delete what it deployed, not even when the Application is deleted in the UI (owner decision).
+commonAnnotations:
+  argocd.argoproj.io/sync-options: Delete=false
+
+# Objects the chart has no template for. They are listed here so that Argo CD shows and manages them next to the Deployment.
+extraObjects:
+  # Traefik route of the application (public on purpose, entrypoint web).
+  - apiVersion: traefik.io/v1alpha1
+    kind: IngressRoute
+    metadata:
+      name: pytbak
+      annotations: {argocd.argoproj.io/sync-options: Delete=false}
+    spec:
+      entryPoints: [web]
+      routes:
+        - kind: Rule
+          match: Host(`pytbak.ing.h4x0r3d.lan`)
+          services:
+            - name: '{{ include "pytbak.fullname" . }}'
+              port: 8000
+  # KEDA scales the Deployment on the request rate seen by VictoriaMetrics; KEDA creates the HPA keda-hpa-pytbak from it.
+  - apiVersion: keda.sh/v1alpha1
+    kind: ScaledObject
+    metadata:
+      name: pytbak
+      annotations: {argocd.argoproj.io/sync-options: Delete=false}
+    spec:
+      scaleTargetRef:
+        apiVersion: apps/v1
+        kind: Deployment
+        name: '{{ include "pytbak.fullname" . }}'
+      minReplicaCount: 1
+      maxReplicaCount: 3
+      advanced:
+        horizontalPodAutoscalerConfig:
+          behavior:
+            scaleDown:
+              policies: [{type: Pods, value: 1, periodSeconds: 60}]
+              stabilizationWindowSeconds: 300
+            scaleUp:
+              policies: [{type: Pods, value: 1, periodSeconds: 60}]
+              stabilizationWindowSeconds: 0
+      triggers:
+        - type: prometheus
+          metricType: AverageValue
+          metadata:
+            serverAddress: http://vmsingle-vm-victoria-metrics-k8s-stack.monitoring.svc:8428
+            query: sum(rate(http_request_duration_seconds_count{namespace="pytbak",handler!="/metrics"}[2m]))
+            threshold: "3"
+  # Egress of every pod in the namespace: the cluster, private networks, DNS and HTTPS to the internet.
+  - apiVersion: cilium.io/v2
+    kind: CiliumNetworkPolicy
+    metadata:
+      name: deny-external-egress
+      annotations: {argocd.argoproj.io/sync-options: Delete=false}
+    spec:
+      endpointSelector: {}
+      egress:
+        - toEntities: [cluster]
+        - toCIDR: [192.168.1.0/24, 10.0.0.0/8, 172.16.0.0/12]
+        - toEndpoints:
+            - matchLabels: {k8s-app: kube-dns, "k8s:io.kubernetes.pod.namespace": kube-system}
+          toPorts:
+            - ports: [{port: "53", protocol: UDP}, {port: "53", protocol: TCP}]
+        - toEntities: [world]
+          toPorts:
+            - ports: [{port: "443", protocol: TCP}]

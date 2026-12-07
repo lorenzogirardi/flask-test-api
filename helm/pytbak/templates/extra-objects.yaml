@@ -1,0 +1,6 @@
+{{- /* Extra objects rendered as they are (values go through tpl, so {{ include "pytbak.fullname" . }} works): an IngressRoute, a
+ScaledObject, a CiliumNetworkPolicy... that a cluster wants deployed together with the application. */ -}}
+{{- range .Values.extraObjects }}
+---
+{{ tpl (toYaml .) $ }}
+{{- end }}
