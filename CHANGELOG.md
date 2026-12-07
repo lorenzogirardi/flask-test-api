@@ -29,6 +29,7 @@ Entries are added automatically on every merge to the default branch.
 - The readiness probe says which version is serving ([#302](https://github.com/lorenzogirardi/flask-test-api/pull/302))
 - Chaos & Tools panel, enable debug endpoints on izanami ([#460](https://github.com/lorenzogirardi/flask-test-api/pull/460))
 - Browser-impersonating HTTP GET for the curl debug tool ([#465](https://github.com/lorenzogirardi/flask-test-api/pull/465))
+- Auth.existingSecret and values-izanagi.yaml ([#488](https://github.com/lorenzogirardi/flask-test-api/pull/488))
 
 ### Changed
 - Moved all AI workflows to the `ci-shared` `v2` tag; the model is `deepseek/deepseek-v4.1-flash` (`OPENROUTER_MODEL`).
