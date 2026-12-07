@@ -10,6 +10,7 @@ CHART = Path(__file__).resolve().parents[1] / "helm" / "pytbak"
 VALUES = CHART / "values.yaml"
 VALUES_IZANAGI = CHART / "values-izanagi.yaml"
 DEPLOYMENT = CHART / "templates" / "deployment.yaml"
+EXTRA_OBJECTS = CHART / "templates" / "extra-objects.yaml"
 
 
 def _lines(path):
@@ -159,3 +160,24 @@ def test_izanagi_values_override_the_app_defaults():
     ssrf = _index_after(values, 'SSRF_PROTECTION_ENABLED: "false"', app_env)
     debug = _index_after(values, 'DEBUG_ENDPOINTS_ENABLED: "true"', ssrf)
     assert app_env < ssrf < debug
+
+
+def test_izanagi_values_define_common_annotations_and_extra_objects():
+    values = _lines(VALUES_IZANAGI)
+    common = _index_after(values, "commonAnnotations:")
+    sync_option = _index_after(
+        values, "argocd.argoproj.io/sync-options: Delete=false", common
+    )
+    extra = _index_after(values, "extraObjects:", sync_option)
+    assert common < sync_option < extra
+    text = VALUES_IZANAGI.read_text(encoding="utf-8")
+    for kind in ("IngressRoute", "ScaledObject", "CiliumNetworkPolicy"):
+        assert kind in text
+
+
+def test_extra_objects_template_ranges_and_renders_through_tpl():
+    extra_objects = _lines(EXTRA_OBJECTS)
+    range_index = _index_after(extra_objects, "{{- range .Values.extraObjects }}")
+    tpl_index = _index_after(extra_objects, "{{ tpl (toYaml .) $ }}", range_index)
+    end_index = _index_after(extra_objects, "{{- end }}", tpl_index)
+    assert range_index < tpl_index < end_index
