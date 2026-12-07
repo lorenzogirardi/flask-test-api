@@ -17,11 +17,58 @@ postgresql:
 webdis:
   url: ""
 
+# The pod must behave as the one it replaces: the live Deployment sets only the variables below and leaves the rest to the
+# application defaults, so the chart defaults that differ from them are overridden (APP_ENV, SSRF_PROTECTION_ENABLED).
 env:
-  # diagnostics service: /api/debug/* (Basic Auth) and MCP are on
-  DEBUG_ENDPOINTS_ENABLED: "true"
+  APP_ENV: development
+  SSRF_PROTECTION_ENABLED: "false"        # the diagnostics tools must reach private addresses
+  DEBUG_ENDPOINTS_ENABLED: "true"         # /api/debug/* (Basic Auth)
   MCP_ENABLED: "true"
   MCP_ALLOWED_HOSTS: "pytbak.ing.h4x0r3d.lan"
+  DD_ENV: home-izanagi
+  DD_SERVICE: pytbak
+  DD_VERSION: v2
+
+# Labels and annotations of the live pod: VictoriaMetrics scrapes by prometheus.io/* and labels the series with `app`,
+# the dashboards and the KEDA trigger select on app/namespace, Datadog selects on tags.datadoghq.com/*.
+podLabels:
+  app: pytbak
+  tags.datadoghq.com/env: home-izanagi
+  tags.datadoghq.com/service: pytbak
+  tags.datadoghq.com/version: v2
+podAnnotations:
+  admission.datadoghq.com/enabled: "false"
+  prometheus.io/scrape: "true"
+  prometheus.io/path: /metrics
+  prometheus.io/port: "8000"
+datadog:
+  autodiscovery: false                    # the live pod has no Datadog openmetrics annotation
+
+# The sidecar needs NET_RAW and root (it samples the pod interface), so no runAsNonRoot at pod level.
+podSecurityContext:
+  runAsNonRoot: null                      # removes the chart default (Helm merges maps)
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+
+extraContainers:
+  - name: nstats
+    image: lgirardi/nstats:1.0
+    imagePullPolicy: IfNotPresent
+    env:
+      - {name: IDB, value: test}
+      - {name: IFACE, value: eth0}
+      - {name: INFLUX, value: "192.168.1.28:8086"}
+    resources:
+      requests: {cpu: 10m, memory: 48Mi}
+      limits: {cpu: 100m, memory: 96Mi}
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      runAsUser: 0
+      capabilities:
+        add: [NET_RAW]
+        drop: [ALL]
 
 resources:
   requests:
