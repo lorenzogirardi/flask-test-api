@@ -88,6 +88,9 @@ autoscaling:
 # Annotations added to the metadata of every object the chart renders (for example Argo CD sync options).
 commonAnnotations: {}
 
+# How many old ReplicaSets the Deployment keeps for `kubectl rollout undo`. Empty = the Kubernetes default (10).
+revisionHistoryLimit: ""
+
 # Extra Kubernetes objects deployed with the release, as a list of complete manifests. String values go through tpl.
 extraObjects: []
 
