@@ -86,7 +86,7 @@
 | Ingress | `pytbak` | Optional, TLS termination |
 | HPA | `pytbak` | Target CPU 70% |
 | ConfigMap | `pytbak-config` | Non-sensitive env vars |
-| Secret | `pytbak-auth` | DIAG_USERNAME, DIAG_PASSWORD |
+| Secret | `pytbak-auth` | DIAG_USERNAME, DIAG_PASSWORD (created by the chart unless `auth.existingSecret` names a pre-created Secret) |
 | ServiceMonitor | `pytbak` | Optional, for Prometheus Operator |
 
 ## 5.3 Scaling Strategy
