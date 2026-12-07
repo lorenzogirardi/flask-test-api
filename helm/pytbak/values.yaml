@@ -85,6 +85,24 @@ autoscaling:
   maxReplicas: 10
   targetCPUUtilizationPercentage: 70
 
+# Extra pod labels and annotations (for example the labels a monitoring agent selects on).
+podLabels: {}
+podAnnotations: {}
+
+# Datadog autodiscovery annotation scraping /metrics (openmetrics). Turn off where the Datadog agent must not scrape the pod.
+datadog:
+  autodiscovery: true
+
+# Pod-level securityContext. A sidecar that must run as root cannot be combined with runAsNonRoot: true.
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+
+# Extra containers (sidecars) added to the pod, as a list of Kubernetes container specs.
+extraContainers: []
+
 nodeSelector: {}
 tolerations: []
 affinity: {}
