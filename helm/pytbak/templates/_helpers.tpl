@@ -23,6 +23,10 @@ app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
+{{- define "pytbak.authSecretName" -}}
+{{- default (printf "%s-auth" (include "pytbak.fullname" .)) .Values.auth.existingSecret }}
+{{- end }}
+
 {{- define "pytbak.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "pytbak.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}

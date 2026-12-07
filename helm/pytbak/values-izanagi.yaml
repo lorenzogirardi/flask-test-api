@@ -1,0 +1,42 @@
+# values-izanagi.yaml - overrides for the izanagi cluster, deployed by Argo CD (Application "pytbak", namespace pytbak).
+# No credentials here: the Secret named below is created by hand in the cluster. It holds
+#   DIAG_USERNAME, DIAG_PASSWORD, DATABASE_URL, REDIS_URL
+# KEDA owns the scaling there (a ScaledObject created outside this chart), so the HPA and the PDB are off.
+# The image tag is bumped in values.yaml by the pipeline (job changemanifest) and is not overridden here.
+
+replicaCount: 1
+
+auth:
+  existingSecret: pytbak-env
+
+# DATABASE_URL and REDIS_URL come from the Secret (they contain passwords): leave these empty so the ConfigMap does not set them.
+redis:
+  url: ""
+postgresql:
+  url: ""
+webdis:
+  url: ""
+
+env:
+  # diagnostics service: /api/debug/* (Basic Auth) and MCP are on
+  DEBUG_ENDPOINTS_ENABLED: "true"
+  MCP_ENABLED: "true"
+  MCP_ALLOWED_HOSTS: "pytbak.ing.h4x0r3d.lan"
+
+resources:
+  requests:
+    cpu: 30m
+    memory: 125Mi
+  limits:
+    cpu: 300m
+    memory: 250Mi
+
+autoscaling:
+  enabled: false
+
+podDisruptionBudget:
+  enabled: false
+
+# The cluster restricts egress with a CiliumNetworkPolicy (deny-external-egress); a second NetworkPolicy from the chart is not needed.
+networkPolicy:
+  enabled: false
