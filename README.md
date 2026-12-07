@@ -72,15 +72,26 @@ helm upgrade --install postgresql ~/Storage/home/helm-postgresql \
   --kube-context izanami \
   --set postgresql.password=<PG_PASSWORD>
 
-# 3. pytbak con override izanami
+# 3. Secret con le credenziali (creato una volta sola, fuori da questo repo)
+kubectl --context izanami -n pytbak create secret generic pytbak-env \
+  --from-literal=DIAG_USERNAME=admin \
+  --from-literal=DIAG_PASSWORD=<AUTH_PASSWORD> \
+  --from-literal=DATABASE_URL="postgresql+asyncpg://pytbak:PG_PASSWORD@postgresql.postgresql.svc.cluster.local:5432/pytbak" \
+  --from-literal=REDIS_URL="redis://:REDIS_PASSWORD@redis.redis.svc.cluster.local:6379/0"
+
+# 4. pytbak con override izanami
 helm upgrade pytbak ./helm/pytbak \
   -f helm/pytbak/values.yaml \
   -f helm/pytbak/values-izanami.yaml \
-  --kube-context izanami -n pytbak \
-  --set auth.password=<AUTH_PASSWORD> \
-  --set redis.url="redis://:REDIS_PASSWORD@redis.redis.svc.cluster.local:6379/0" \
-  --set postgresql.url="postgresql+asyncpg://pytbak:PG_PASSWORD@postgresql.postgresql.svc.cluster.local:5432/pytbak"
+  --kube-context izanami -n pytbak
 ```
+
+> **Nota credential**: `helm/pytbak/values-izanami.yaml` imposta `auth.existingSecret: pytbak-env`,
+> quindi il chart non crea nessun Secret e il Deployment legge l'ambiente dal Secret
+> `pytbak-env` che deve preesistere nel namespace `pytbak` con le chiavi `DIAG_USERNAME` e
+> `DIAG_PASSWORD` (e, come sopra, `DATABASE_URL` / `REDIS_URL`). Nessuna credenziale va in git
+> né sulla riga di comando. Se il Secret manca o non ha quelle chiavi il pod resta in
+> `CreateContainerConfigError`.
 
 > **Nota microk8s**: il provisioner hostpath non funziona con K8s 1.20+.
 > Creare i PV manuali prima del deploy — vedere i README dei rispettivi chart.

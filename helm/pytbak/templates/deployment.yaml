@@ -65,7 +65,7 @@ spec:
             - configMapRef:
                 name: {{ include "pytbak.fullname" . }}-config
             - secretRef:
-                name: {{ include "pytbak.fullname" . }}-auth
+                name: {{ include "pytbak.authSecretName" . }}
           startupProbe:
             httpGet:
               path: /api/mgmt/ready

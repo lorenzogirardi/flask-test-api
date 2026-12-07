@@ -63,8 +63,10 @@ otel:
   endpoint: "http://datadog-agent:4317"
   serviceName: pytbak
 
-# Secrets (create a secret named pytbak-auth externally or set here)
+# Secrets: either let the chart create <release>-auth from username/password below, or set existingSecret to a Secret you created
+# (keys DIAG_USERNAME and DIAG_PASSWORD, plus DATABASE_URL / REDIS_URL if they hold credentials). With existingSecret the chart creates no Secret.
 auth:
+  existingSecret: ""
   username: admin
   # password: set via --set auth.password=<value> or external secret
   password: ""
