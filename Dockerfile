@@ -1,7 +1,7 @@
 # Build stage: dependencies are installed here (it needs pip and, for some wheels, a toolchain). Only the
 # resulting virtualenv is copied to the runtime image. The `FROM python:` line below is the single place
 # the Python version is written for CI (.github/actions/setup-python reads it): keep it as the FIRST FROM.
-FROM python:3.15.2-slim-trixie AS build
+FROM python:3.15.3-slim-trixie AS build
 
 RUN python -m venv /venv
 COPY requirements.txt .
@@ -10,7 +10,7 @@ RUN /venv/bin/pip install --no-cache-dir -r requirements.txt
 # Network tools for the /api/debug endpoints (ping, traceroute): the runtime image has no apt, so they are
 # installed here (same Debian release as the base) and only the binaries plus the shared libraries they
 # link to are copied over. Everything ends up under /out, with the same paths as in the runtime image.
-FROM python:3.15.2-slim-trixie AS nettools
+FROM python:3.15.3-slim-trixie AS nettools
 RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends iputils-ping traceroute \
     && mkdir -p /out/usr/bin \
     && cp /usr/bin/ping /usr/bin/traceroute /out/usr/bin/ \
@@ -36,7 +36,7 @@ COPY --chown=$UID:$GID alembic/ /app/alembic/
 COPY --chown=$UID:$GID alembic.ini pyproject.toml /app/
 
 # Only the venv's site-packages are copied. The venv's interpreter and console scripts (whose shebangs
-# point at the build image, python:3.15.2-slim-trixie) are deliberately left behind: copying the ELF
+# point at the build image, python:3.15.3-slim-trixie) are deliberately left behind: copying the ELF
 # `bin/python` into a distroless image is what made the container start as /venv/bin/python and die with
 # "SyntaxError: source code cannot contain null bytes". PYTHONPATH therefore points at the directory the
 # COPY above created (guaranteed by the build stage's interpreter), not at the runtime image's layout.
