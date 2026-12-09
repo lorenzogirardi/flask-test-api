@@ -214,6 +214,7 @@ Entries are added automatically on every merge to the default branch.
 - Update lgirardi/lg-python docker tag to v3.15.2-20261208 ([#494](https://github.com/lorenzogirardi/flask-test-api/pull/494))
 - Update dependency curl_cffi to v0.17.1 ([#495](https://github.com/lorenzogirardi/flask-test-api/pull/495))
 - Update python docker tag to v3.15.3 ([#496](https://github.com/lorenzogirardi/flask-test-api/pull/496))
+- Update dependency fastapi to v0.166.0 ([#497](https://github.com/lorenzogirardi/flask-test-api/pull/497))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
