@@ -36,7 +36,7 @@ COPY --chown=$UID:$GID alembic/ /app/alembic/
 COPY --chown=$UID:$GID alembic.ini pyproject.toml /app/
 
 # Only the venv's site-packages are copied. The venv's interpreter and console scripts (whose shebangs
-# point at the build image, python:3.15.2-slim-trixie) are deliberately left behind: copying the ELF
+# point at the build image, python:3.15.3-slim-trixie) are deliberately left behind: copying the ELF
 # `bin/python` into a distroless image is what made the container start as /venv/bin/python and die with
 # "SyntaxError: source code cannot contain null bytes". PYTHONPATH therefore points at the directory the
 # COPY above created (guaranteed by the build stage's interpreter), not at the runtime image's layout.
