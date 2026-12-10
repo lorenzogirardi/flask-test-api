@@ -155,3 +155,6 @@ extraObjects:
         - toEntities: [world]
           toPorts:
             - ports: [{port: "443", protocol: TCP}]
+
+# Argo CD shows every old ReplicaSet and the pipeline releases on each push: keep 3 for rollback, not 10 (owner decision).
+revisionHistoryLimit: 3
