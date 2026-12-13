@@ -221,6 +221,7 @@ Entries are added automatically on every merge to the default branch.
 - Update dependency ddtrace to v4.17.3 ([#501](https://github.com/lorenzogirardi/flask-test-api/pull/501))
 - Update dependency fastapi to v0.168.0 ([#504](https://github.com/lorenzogirardi/flask-test-api/pull/504))
 - Update bridgecrewio/checkov-action action to v12.3151.0 ([#506](https://github.com/lorenzogirardi/flask-test-api/pull/506))
+- Update lgirardi/lg-python docker tag to v3.15.2-20261213 ([#508](https://github.com/lorenzogirardi/flask-test-api/pull/508))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
