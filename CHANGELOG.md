@@ -224,6 +224,7 @@ Entries are added automatically on every merge to the default branch.
 - Update lgirardi/lg-python docker tag to v3.15.2-20261213 ([#508](https://github.com/lorenzogirardi/flask-test-api/pull/508))
 - Update dependency redis to v8.2.1 ([#510](https://github.com/lorenzogirardi/flask-test-api/pull/510))
 - Update dependency uvicorn to v0.57.0 ([#511](https://github.com/lorenzogirardi/flask-test-api/pull/511))
+- Update lgirardi/pytbak docker tag to v2.0.473 ([#513](https://github.com/lorenzogirardi/flask-test-api/pull/513))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
