@@ -20,7 +20,7 @@ alembic==1.20.1
 redis==8.2.1
 
 # Auth / Security
-python-multipart==0.0.35
+python-multipart==0.0.36
 
 # Templating
 jinja2==3.1.6
