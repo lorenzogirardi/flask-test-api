@@ -234,6 +234,7 @@ Entries are added automatically on every merge to the default branch.
 - Update trufflesecurity/trufflehog action to v3.100.2 ([#522](https://github.com/lorenzogirardi/flask-test-api/pull/522))
 - Update dependency python-multipart to v0.0.37 ([#524](https://github.com/lorenzogirardi/flask-test-api/pull/524))
 - Update step-security/harden-runner action to v2.24.1 ([#525](https://github.com/lorenzogirardi/flask-test-api/pull/525))
+- Update dependency mcp to v2.4.0 ([#527](https://github.com/lorenzogirardi/flask-test-api/pull/527))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
