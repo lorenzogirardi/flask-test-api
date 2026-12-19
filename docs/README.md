@@ -21,6 +21,7 @@ C4 Model compliant, OWASP-reviewed, PCI-DSS/GDPR annotated.
 | 13 | [Agent Pipeline](13-agent-pipeline.md) | DevOps, Developers | The current pipeline: every pull request reviewed by roles, repaired, certified and merged with no person; how a change ends; the canary and the health check |
 | 12 | [AI Pipeline](12-ai-pipeline.md) | DevOps, Developers | PR gate, Renovate auto-merge + self-repair, review/triage/release-notes, powered by [ci-shared](https://github.com/lorenzogirardi/ci-shared) |
 | 15 | [GitHub Actions Guide](15-github-actions-guide.md) | Anyone new to the pipeline | Start here: what runs when, what the architect, developer and other roles do, how to read a run |
+| 16 | [La pipeline for dummies (italiano)](16-pipeline-for-dummies.it.md) | Chiunque parta da zero | Pipeline, workflow e agenti spiegati senza prerequisiti |
 
 ## How to View
 

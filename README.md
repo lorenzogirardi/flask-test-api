@@ -505,7 +505,8 @@ pytest --cov=app --cov-report=term-missing
 5. On `main` the image is built and published. If that fails because of the change, it is reverted.
 
 New to GitHub Actions or to this pipeline? Read the
-[GitHub Actions guide](docs/15-github-actions-guide.md).
+[GitHub Actions guide](docs/15-github-actions-guide.md), or in Italian, from zero,
+[La pipeline for dummies](docs/16-pipeline-for-dummies.it.md).
 
 ## Project Structure
 
