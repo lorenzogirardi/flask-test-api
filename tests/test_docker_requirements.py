@@ -12,7 +12,7 @@ DOCKER_DIR = Path(__file__).resolve().parents[1] / "docker"
 REQUIREMENTS = DOCKER_DIR / "requirements.txt"
 DOCKERFILE = DOCKER_DIR / "Dockerfile"
 
-PINNED_DDTRACE = "ddtrace==4.17.3"
+PINNED_DDTRACE = "ddtrace==4.18.0"
 
 
 def _requirement_lines() -> list[str]:
