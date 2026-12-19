@@ -20,6 +20,7 @@ C4 Model compliant, OWASP-reviewed, PCI-DSS/GDPR annotated.
 | 11 | [MCP Server](11-mcp-server.md) | Developers, LLM tool integrators | In-process MCP server at /api/mcp — why FastMCP + FastAPI, auth, tools, usage |
 | 13 | [Agent Pipeline](13-agent-pipeline.md) | DevOps, Developers | The current pipeline: every pull request reviewed by roles, repaired, certified and merged with no person; how a change ends; the canary and the health check |
 | 12 | [AI Pipeline](12-ai-pipeline.md) | DevOps, Developers | PR gate, Renovate auto-merge + self-repair, review/triage/release-notes, powered by [ci-shared](https://github.com/lorenzogirardi/ci-shared) |
+| 15 | [GitHub Actions Guide](15-github-actions-guide.md) | Anyone new to the pipeline | Start here: what runs when, what the architect, developer and other roles do, how to read a run |
 
 ## How to View
 
