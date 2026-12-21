@@ -24,7 +24,7 @@ env:
   SSRF_PROTECTION_ENABLED: "false"        # the diagnostics tools must reach private addresses
   DEBUG_ENDPOINTS_ENABLED: "true"         # /api/debug/* (Basic Auth)
   MCP_ENABLED: "true"
-  MCP_ALLOWED_HOSTS: "pytbak.ing.h4x0r3d.lan"
+  MCP_ALLOWED_HOSTS: "pytbak.ing.h4x0r3d.lan,pytbak.192.168.1.15.dyn.k8s.it"
   DD_ENV: home-izanagi
   DD_SERVICE: pytbak
   DD_VERSION: v2
@@ -104,7 +104,7 @@ extraObjects:
       entryPoints: [web]
       routes:
         - kind: Rule
-          match: Host(`pytbak.ing.h4x0r3d.lan`)
+          match: Host(`pytbak.ing.h4x0r3d.lan`) || Host(`pytbak.192.168.1.15.dyn.k8s.it`)
           services:
             - name: '{{ include "pytbak.fullname" . }}'
               port: 8000
