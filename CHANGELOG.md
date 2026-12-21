@@ -33,6 +33,7 @@ Entries are added automatically on every merge to the default branch.
 - Pod labels/annotations, securityContext and extra containers options ([#489](https://github.com/lorenzogirardi/flask-test-api/pull/489))
 - CommonAnnotations and extraObjects ([#491](https://github.com/lorenzogirardi/flask-test-api/pull/491))
 - RevisionHistoryLimit value, 3 on izanagi ([#492](https://github.com/lorenzogirardi/flask-test-api/pull/492))
+- Add pytbak.192.168.1.15.dyn.k8s.it as second host on izanagi ([#533](https://github.com/lorenzogirardi/flask-test-api/pull/533))
 
 ### Changed
 - Moved all AI workflows to the `ci-shared` `v2` tag; the model is `deepseek/deepseek-v4.1-flash` (`OPENROUTER_MODEL`).
