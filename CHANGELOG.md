@@ -269,3 +269,4 @@ Entries are added automatically on every merge to the default branch.
 - The image goes back to Python 3.14 until the agents' engine runs on 3.15 ([#319](https://github.com/lorenzogirardi/flask-test-api/pull/319))
 - Rate-limit failed debug logins per real client IP ([#462](https://github.com/lorenzogirardi/flask-test-api/pull/462))
 - Accept configured Host headers on /api/mcp (MCP_ALLOWED_HOSTS) ([#464](https://github.com/lorenzogirardi/flask-test-api/pull/464))
+- Drop the pytbak.ing.h4x0r3d.lan host on izanagi ([#554](https://github.com/lorenzogirardi/flask-test-api/pull/554))
