@@ -251,6 +251,7 @@ Entries are added automatically on every merge to the default branch.
 - Update dependency fastapi to v0.170.0 ([#553](https://github.com/lorenzogirardi/flask-test-api/pull/553))
 - Update bridgecrewio/checkov-action action to v12.3156.0 ([#552](https://github.com/lorenzogirardi/flask-test-api/pull/552))
 - Update dependency fastapi to v0.170.1 ([#555](https://github.com/lorenzogirardi/flask-test-api/pull/555))
+- Update dependency curl_cffi to v0.18.0 ([#558](https://github.com/lorenzogirardi/flask-test-api/pull/558))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
