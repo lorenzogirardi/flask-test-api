@@ -34,7 +34,7 @@ prometheus-fastapi-instrumentator==8.1.1
 # SDK on 1.45.2 pins 0.66b2 and makes pip fail with a ResolutionImpossible
 # error, so the whole train moves together.
 opentelemetry-api==1.45.3
-opentelemetry-sdk==1.45.3
+opentelemetry-sdk==1.46.2
 opentelemetry-exporter-otlp-proto-grpc==1.45.3
 opentelemetry-instrumentation-fastapi==0.66b3
 
