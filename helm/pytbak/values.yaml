@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: lgirardi/pytbak
-  tag: "v2.0.503"
+  tag: "v2.0.504"
   pullPolicy: IfNotPresent
 
 service:
