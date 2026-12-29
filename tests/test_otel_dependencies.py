@@ -71,6 +71,13 @@ def test_otel_api_and_sdk_are_pinned_to_the_same_version():
     assert _pinned_version("opentelemetry-api") == _pinned_version("opentelemetry-sdk")
 
 
+def test_otel_exporter_shares_the_api_and_sdk_version():
+    """The OTLP exporter pins the same opentelemetry-api/sdk release."""
+    assert _pinned_version("opentelemetry-exporter-otlp-proto-grpc") == _pinned_version(
+        "opentelemetry-sdk"
+    )
+
+
 def test_otel_semantic_conventions_is_not_pinned_directly():
     """It is a transitive dependency: pinning it here would fight the SDK pin."""
     text = REQUIREMENTS.read_text(encoding="utf-8")
