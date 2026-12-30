@@ -257,6 +257,7 @@ Entries are added automatically on every merge to the default branch.
 - Update dependency fastapi to v0.170.4 ([#560](https://github.com/lorenzogirardi/flask-test-api/pull/560))
 - Update dependency anyio to v4.17.0 ([#561](https://github.com/lorenzogirardi/flask-test-api/pull/561))
 - Update dependency coverage to v7.18.1 ([#546](https://github.com/lorenzogirardi/flask-test-api/pull/546))
+- Update dependency fastapi to v0.170.8 ([#563](https://github.com/lorenzogirardi/flask-test-api/pull/563))
 
 ### Removed
 - `ai-autofix-main` (a PR to repair a red `main`): `agent-main-guard.yml` already takes `main` back to the last green state and the change is redone by the agent pipeline, so two systems no longer react to the same failure.
