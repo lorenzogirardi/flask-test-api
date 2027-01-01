@@ -494,6 +494,20 @@ pytest -v --tb=short
 pytest --cov=app --cov-report=term-missing
 ```
 
+## CI/CD: what happens to a pull request
+
+1. **PR Checks** runs the real tests (lint, unit, integration, image).
+2. **Agent Change** runs at the same time: an *architect* writes a brief from your title,
+   description and the code; a *developer* does it; a *second developer*, QA, SRE,
+   security and a documentation reviewer check it, as the change requires; the architect closes.
+3. If the checks fail, **Agent CI Failure** tries to repair the branch.
+4. Certified and green means **merged automatically**, with no human approval. Use a draft PR to hold it back.
+5. On `main` the image is built and published. If that fails because of the change, it is reverted.
+
+New to GitHub Actions or to this pipeline? Read the
+[GitHub Actions guide](docs/15-github-actions-guide.md), or in Italian, from zero,
+[La pipeline for dummies](docs/16-pipeline-for-dummies.it.md).
+
 ## Project Structure
 
 ```
